@@ -19,6 +19,10 @@ const statusMessages: Record<string, { text: string; tone: string }> = {
     text: "Une erreur est survenue, merci de réessayer ou de renseigner tous les champs.",
     tone: "bg-red-50 text-red-700",
   },
+  links: {
+    text: "Pour limiter le spam, les liens (http://, www.) ne sont pas acceptés dans le message. Merci de les retirer et de réessayer.",
+    tone: "bg-amber-50 text-amber-800",
+  },
   unavailable: {
     text: `Le formulaire n'est pas encore actif — écrivez-nous directement à ${dogfitContact.email} en attendant.`,
     tone: "bg-amber-50 text-amber-800",

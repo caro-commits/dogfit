@@ -21,6 +21,12 @@ export async function submitContactMessage(formData: FormData) {
     redirect("/contact?status=success");
   }
 
+  // Anti-spam : les messages promotionnels contiennent presque toujours un
+  // lien, alors qu'un visiteur légitime n'en a pas besoin.
+  if (/https?:\/\/|www\./i.test(message)) {
+    redirect("/contact?status=links");
+  }
+
   if (!isSupabaseConfigured) {
     redirect("/contact?status=unavailable");
   }
