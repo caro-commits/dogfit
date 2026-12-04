@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Container } from "@/components/container";
+import { StageTabs } from "@/components/stage-tabs";
 import { LinkButton } from "@/components/button";
 import { dogfitJumpStage } from "@/lib/placeholder-data";
 import { getEvents } from "@/lib/data/public-content";
@@ -17,6 +18,7 @@ export default async function StageSautPage() {
 
   return (
     <Container className="py-16">
+      <StageTabs active="saut" />
       <p className="text-sm font-semibold uppercase tracking-wide text-brand-turquoise-dark">
         En stage
       </p>
