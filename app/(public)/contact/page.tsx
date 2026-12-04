@@ -23,6 +23,10 @@ const statusMessages: Record<string, { text: string; tone: string }> = {
     text: "Pour limiter le spam, les liens (http://, www.) ne sont pas acceptés dans le message. Merci de les retirer et de réessayer.",
     tone: "bg-amber-50 text-amber-800",
   },
+  language: {
+    text: `Ce formulaire est réservé aux messages rédigés en français. Pour toute autre langue, écrivez directement à ${dogfitContact.email}. / This form only accepts messages written in French; for other languages please email ${dogfitContact.email}.`,
+    tone: "bg-amber-50 text-amber-800",
+  },
   unavailable: {
     text: `Le formulaire n'est pas encore actif — écrivez-nous directement à ${dogfitContact.email} en attendant.`,
     tone: "bg-amber-50 text-amber-800",

@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { Resend } from "resend";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { detectSpam } from "@/lib/contact-spam";
 import { isSupabaseConfigured } from "@/lib/supabase/is-configured";
 import { dogfitContact } from "@/lib/placeholder-data";
 
@@ -21,10 +22,10 @@ export async function submitContactMessage(formData: FormData) {
     redirect("/contact?status=success");
   }
 
-  // Anti-spam : les messages promotionnels contiennent presque toujours un
-  // lien, alors qu'un visiteur légitime n'en a pas besoin.
-  if (/https?:\/\/|www\./i.test(message)) {
-    redirect("/contact?status=links");
+  // Anti-spam : liens et messages en anglais (voir lib/contact-spam.ts).
+  const spamReason = detectSpam(message);
+  if (spamReason) {
+    redirect(`/contact?status=${spamReason}`);
   }
 
   if (!isSupabaseConfigured) {
