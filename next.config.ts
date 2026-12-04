@@ -9,6 +9,11 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: "/stages/fitness",
+        destination: "/stages",
+        permanent: true,
+      },
+      {
         source: "/tarifs",
         destination: "/cours/coaching-en-ligne",
         permanent: true,

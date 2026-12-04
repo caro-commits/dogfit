@@ -92,7 +92,7 @@ export default async function EvenementsPage() {
       <p className="mt-14 max-w-2xl text-sm text-brand-brown/70">
         Découvrir le{" "}
         <Link
-          href="/stages/fitness"
+          href="/stages"
           className="font-semibold text-brand-orange hover:underline"
         >
           stage fitness

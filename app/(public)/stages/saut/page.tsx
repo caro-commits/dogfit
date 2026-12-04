@@ -137,7 +137,7 @@ export default async function StageSautPage() {
       <p className="mt-10 max-w-2xl text-sm text-brand-brown/70">
         Voir aussi le{" "}
         <Link
-          href="/stages/fitness"
+          href="/stages"
           className="font-semibold text-brand-orange hover:underline"
         >
           stage fitness

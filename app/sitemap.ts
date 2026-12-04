@@ -25,7 +25,6 @@ const staticRoutes = [
   "/cours/presentiel/technique-de-saut",
   "/cours/coaching-en-ligne",
   "/stages",
-  "/stages/fitness",
   "/stages/saut",
   "/stages/evenements",
   "/blog",
