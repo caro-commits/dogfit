@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Container } from "@/components/container";
-import { StageTabs } from "@/components/stage-tabs";
+import { StageHeader } from "@/components/stage-header";
 
 export const metadata = {
   title: "Stage initiation fitness canin",
@@ -101,14 +101,9 @@ const section = "mt-12 border-t border-brand-brown/10 pt-10";
 export default function StagesPage() {
   return (
     <Container className="max-w-4xl py-16">
-      <StageTabs active="fitness" />
-      <h1 className="text-3xl font-extrabold uppercase tracking-wide text-brand-turquoise-dark sm:text-4xl">
-        Organisation de stage
-        <br />
-        Initiation fitness canin
-      </h1>
+      <StageHeader active="fitness" title="Initiation fitness canin" />
 
-      <section className="mt-10 border-t-4 border-brand-brown pt-8">
+      <section className="mt-8">
         <SectionTitle>Conditions :</SectionTitle>
         <ul className="mt-4 space-y-2 text-brand-brown/80">
           {conditions.map((item) => (

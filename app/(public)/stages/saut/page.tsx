@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Container } from "@/components/container";
-import { StageTabs } from "@/components/stage-tabs";
+import { StageHeader } from "@/components/stage-header";
 import { LinkButton } from "@/components/button";
 import { dogfitJumpStage } from "@/lib/placeholder-data";
 import { getEvents } from "@/lib/data/public-content";
@@ -17,15 +17,9 @@ export default async function StageSautPage() {
   const events = await getEvents();
 
   return (
-    <Container className="py-16">
-      <StageTabs active="saut" />
-      <p className="text-sm font-semibold uppercase tracking-wide text-brand-turquoise-dark">
-        En stage
-      </p>
-      <h1 className="mt-2 text-3xl font-extrabold text-brand-brown sm:text-4xl">
-        Stage technique de saut
-      </h1>
-      <p className="mt-4 max-w-2xl font-semibold text-brand-brown">
+    <Container className="max-w-4xl py-16">
+      <StageHeader active="saut" title="Technique de saut" />
+      <p className="mt-8 max-w-2xl font-semibold text-brand-brown">
         Votre chien&hellip;
       </p>
       <ul className="mt-3 max-w-2xl space-y-2 text-sm text-brand-brown/70">
