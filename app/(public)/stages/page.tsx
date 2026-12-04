@@ -111,7 +111,7 @@ export default function StagesPage() {
           ))}
           <Bullet>
             Pour un stage de 2 jours,{" "}
-            <strong className="text-red-600">
+            <strong className="text-brand-brown">
               les participants avec chiens s&apos;engagent à faire les 2 jours
             </strong>{" "}
             (la 2<sup>e</sup> journée étant la continuité de la 1<sup>re</sup>).
