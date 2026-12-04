@@ -5,30 +5,43 @@ import Link from "next/link";
 import { Logo } from "./logo";
 import { LinkButton } from "./button";
 
-const leftLinksBeforePrestations = [
+type NavItem = { href: string; label: string };
+type DropdownItem = NavItem & { links: NavItem[] };
+
+const leftLinksBefore: NavItem[] = [
   { href: "/presentation", label: "Qui suis-je ?" },
   { href: "/fitness-canin", label: "Fitness canin" },
 ];
 
-const leftLinksAfterPrestations = [
-  { href: "/stages", label: "Stages" },
-  { href: "/blog", label: "Blog" },
-];
+const coachingMenu: DropdownItem = {
+  href: "/cours",
+  label: "Coaching",
+  links: [
+    { href: "/cours/classe-en-ligne", label: "Classe en ligne" },
+    { href: "/cours/presentiel", label: "Cours en présentiel" },
+    { href: "/cours/coaching-en-ligne", label: "Coaching en ligne" },
+  ],
+};
 
-const rightLinks = [
+const stagesMenu: DropdownItem = {
+  href: "/stages",
+  label: "Stages",
+  links: [
+    { href: "/stages", label: "Stage fitness" },
+    { href: "/stages/saut", label: "Stage technique de saut" },
+  ],
+};
+
+const leftLinksAfter: NavItem[] = [{ href: "/blog", label: "Blog" }];
+
+const rightLinks: NavItem[] = [
   { href: "/evenements", label: "Événements" },
   { href: "/temoignages", label: "Témoignages" },
   { href: "/faq", label: "FAQ" },
   { href: "/contact", label: "Contact" },
 ];
 
-const prestationsSubLinks = [
-  { href: "/cours/classe-en-ligne", label: "Classe en ligne" },
-  { href: "/cours/presentiel", label: "Cours en présentiel" },
-  { href: "/cours/coaching-en-ligne", label: "Coaching en ligne" },
-];
-
-function NavLink({ href, label }: { href: string; label: string }) {
+function NavLink({ href, label }: NavItem) {
   return (
     <Link
       href={href}
@@ -39,18 +52,18 @@ function NavLink({ href, label }: { href: string; label: string }) {
   );
 }
 
-function PrestationsNavLink() {
+function DropdownNavLink({ href, label, links }: DropdownItem) {
   return (
     <div className="group relative">
       <Link
-        href="/cours"
+        href={href}
         className="text-sm font-medium text-brand-brown/80 transition-colors hover:text-brand-turquoise-dark"
       >
-        Coaching
+        {label}
       </Link>
       <div className="invisible absolute left-1/2 top-full w-56 -translate-x-1/2 pt-3 opacity-0 transition-opacity duration-150 group-hover:visible group-hover:opacity-100">
         <div className="overflow-hidden rounded-2xl bg-white py-2 shadow-lg ring-1 ring-brand-brown/10">
-          {prestationsSubLinks.map((link) => (
+          {links.map((link) => (
             <Link
               key={link.href}
               href={link.href}
@@ -70,9 +83,7 @@ function MobileNavLink({
   label,
   onClick,
   className = "",
-}: {
-  href: string;
-  label: string;
+}: NavItem & {
   onClick: () => void;
   className?: string;
 }) {
@@ -87,6 +98,30 @@ function MobileNavLink({
   );
 }
 
+function MobileDropdown({
+  item,
+  onClick,
+}: {
+  item: DropdownItem;
+  onClick: () => void;
+}) {
+  return (
+    <>
+      <MobileNavLink href={item.href} label={item.label} onClick={onClick} />
+      <div className="flex flex-col border-l-2 border-brand-turquoise/30 pl-3">
+        {item.links.map((link) => (
+          <MobileNavLink
+            key={link.href}
+            {...link}
+            onClick={onClick}
+            className="text-sm text-brand-brown/70"
+          />
+        ))}
+      </div>
+    </>
+  );
+}
+
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
@@ -96,11 +131,12 @@ export function SiteHeader() {
       {/* Desktop */}
       <div className="mx-auto hidden w-full max-w-6xl grid-cols-[1fr_auto_1fr] items-center gap-4 px-6 py-3 lg:grid">
         <nav className="flex items-center gap-6">
-          {leftLinksBeforePrestations.map((link) => (
+          {leftLinksBefore.map((link) => (
             <NavLink key={link.href} {...link} />
           ))}
-          <PrestationsNavLink />
-          {leftLinksAfterPrestations.map((link) => (
+          <DropdownNavLink {...coachingMenu} />
+          <DropdownNavLink {...stagesMenu} />
+          {leftLinksAfter.map((link) => (
             <NavLink key={link.href} {...link} />
           ))}
         </nav>
@@ -162,21 +198,12 @@ export function SiteHeader() {
           </LinkButton>
 
           <div className="flex flex-col">
-            {leftLinksBeforePrestations.map((link) => (
+            {leftLinksBefore.map((link) => (
               <MobileNavLink key={link.href} {...link} onClick={close} />
             ))}
-            <MobileNavLink href="/cours" label="Coaching" onClick={close} />
-            <div className="flex flex-col border-l-2 border-brand-turquoise/30 pl-3">
-              {prestationsSubLinks.map((link) => (
-                <MobileNavLink
-                  key={link.href}
-                  {...link}
-                  onClick={close}
-                  className="text-sm text-brand-brown/70"
-                />
-              ))}
-            </div>
-            {leftLinksAfterPrestations.map((link) => (
+            <MobileDropdown item={coachingMenu} onClick={close} />
+            <MobileDropdown item={stagesMenu} onClick={close} />
+            {leftLinksAfter.map((link) => (
               <MobileNavLink key={link.href} {...link} onClick={close} />
             ))}
             {rightLinks.map((link) => (
