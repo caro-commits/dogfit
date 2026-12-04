@@ -1,54 +1,26 @@
 import Link from "next/link";
 import { Container } from "@/components/container";
-import { LinkButton } from "@/components/button";
 
 export const metadata = {
-  title: "Stages",
+  title: "Stage initiation fitness canin",
   description:
-    "Stages de fitness canin et de technique de saut avec Marie Démaris, chez les clubs et organisateurs, d'une demi-journée à deux jours. Stage d'initiation au fitness canin : programme, conditions, horaires et tarifs.",
+    "Organisation du stage d'initiation au fitness canin avec Marie Démaris : conditions, infrastructures, informations pour les participants, horaires, programme et tarifs.",
   alternates: { canonical: "/stages" },
 };
 
 type Kind = "pratique" | "théorique";
 
-const jours: {
-  title: string;
-  subtitle: string;
-  items: { text: string; kind?: Kind }[];
-}[] = [
-  {
-    title: "Jour 1 : Bases",
-    subtitle: "Comprendre et construire les fondamentaux du fitness canin",
-    items: [
-      { text: "Présentations" },
-      {
-        text: "Anatomie et biomécanique de base, présentation du fitness canin",
-        kind: "théorique",
-      },
-      { text: "Travail des cibles, pattes avant, pattes arrière", kind: "pratique" },
-      { text: "Pivots et latéralisation", kind: "pratique" },
-      { text: "Les postures et mouvements de base en fitness canin", kind: "pratique" },
-      { text: "Le matériel de fitness", kind: "théorique" },
-    ],
-  },
-  {
-    title: "Jour 2 : Compléments",
-    subtitle: "Enrichir sa pratique et découvrir de nouveaux outils",
-    items: [
-      { text: "Autres exercices utiles en fitness canin", kind: "pratique" },
-      { text: "Introduction aux cavaletti", kind: "pratique" },
-      { text: "Échauffement et récupération", kind: "théorique" },
-      { text: "Les étirements et l'assouplissement", kind: "pratique" },
-      { text: "Comment s'organiser pour rester motivé", kind: "théorique" },
-    ],
-  },
+const conditions = [
+  "Seuls les chiens en bonne santé et aptes à la pratique d'une activité physique sont acceptés, quel que soit leur niveau.",
+  "Les chiots sont acceptés à partir de 8 mois (le chien doit savoir être récompensé avec de la nourriture).",
+  "Maximum 8 binômes.",
 ];
 
-const conditions = [
-  "Seuls les chiens en bonne santé et aptes à la pratique d'une activité physique sont acceptés, quel que soit leur niveau",
-  "Les chiots sont acceptés à partir de 8 mois (le chien doit savoir être récompensé avec de la nourriture)",
-  "Maximum 8 binômes",
-  "Auditeurs libres acceptés sur une journée ou sur les 2",
+const aPrevoir = [
+  "Des récompenses de petite taille (beaucoup !!)",
+  "De quoi prendre des notes afin de pouvoir reproduire les exercices à la maison",
+  "De l'eau pour son chien (et pour soi !)",
+  "Le nécessaire pour que le chien puisse patienter confortablement en voiture entre les passages",
 ];
 
 const horaires = [
@@ -67,21 +39,43 @@ const horaires = [
   },
 ];
 
-const aPrevoir = [
-  "Des récompenses de petite taille (beaucoup !)",
-  "De quoi prendre des notes pour reproduire les exercices à la maison",
-  "De l'eau pour son chien (et pour soi !)",
-  "Le nécessaire pour que le chien puisse patienter confortablement en voiture entre les passages",
+const jours: {
+  title: string;
+  subtitle: string;
+  items: { text: string; kind?: Kind }[];
+}[] = [
+  {
+    title: "Jour 1 : Bases",
+    subtitle: "Comprendre et construire les fondamentaux du fitness canin",
+    items: [
+      { text: "Présentations" },
+      {
+        text: "Théorie : anatomie et biomécanique de base, présentation du fitness canin",
+        kind: "théorique",
+      },
+      { text: "Travail des cibles, pattes avant, pattes arrière", kind: "pratique" },
+      { text: "Pivots et latéralisation", kind: "pratique" },
+      { text: "Les postures et mouvements de base en fitness canin", kind: "pratique" },
+      { text: "Le matériel de fitness", kind: "théorique" },
+    ],
+  },
+  {
+    title: "Jour 2 : Compléments",
+    subtitle: "Enrichir sa pratique et découvrir de nouveaux outils",
+    items: [
+      { text: "Autres exercices utiles en fitness canin", kind: "pratique" },
+      { text: "Introduction aux cavaletti", kind: "pratique" },
+      { text: "Échauffement / récupération", kind: "théorique" },
+      { text: "Les étirements / assouplissement", kind: "pratique" },
+      { text: "Comment s'organiser pour rester motivé", kind: "théorique" },
+    ],
+  },
 ];
 
 const devisComprend = [
   "Mes honoraires d'intervention (400 € par jour)",
   "Les frais de déplacement",
-  "Les frais d'hébergement, uniquement lorsque la distance ou les horaires ne permettent pas une arrivée et/ou un retour le jour même",
-];
-
-const otherStages = [
-  { href: "/stages/saut", label: "Stage technique de saut" },
+  "Les frais d'hébergement (uniquement lorsque la distance ou les horaires ne permettent pas une arrivée et/ou un retour le jour même)",
 ];
 
 function Bullet({ children }: { children: React.ReactNode }) {
@@ -93,58 +87,104 @@ function Bullet({ children }: { children: React.ReactNode }) {
   );
 }
 
+function SectionTitle({ children }: { children: React.ReactNode }) {
+  return (
+    <h2 className="text-lg font-extrabold uppercase tracking-wide text-brand-orange">
+      {children}
+    </h2>
+  );
+}
+
+const section = "mt-12 border-t border-brand-brown/10 pt-10";
+
 export default function StagesPage() {
   return (
-    <Container className="py-16">
-      <p className="text-sm font-semibold uppercase tracking-wide text-brand-turquoise-dark">
-        En stage
-      </p>
-      <h1 className="mt-2 text-3xl font-extrabold text-brand-brown sm:text-4xl">
-        Stages
+    <Container className="max-w-4xl py-16">
+      <h1 className="text-3xl font-extrabold uppercase tracking-wide text-brand-turquoise-dark sm:text-4xl">
+        Organisation de stage
+        <br />
+        Initiation fitness canin
       </h1>
-      <p className="mt-4 max-w-2xl text-brand-brown/70">
-        J&apos;interviens chez les clubs et organisateurs pour des stages en
-        groupe, d&apos;une demi-journée à deux jours, du chiot au chien
-        confirmé.
-      </p>
 
-      <nav aria-label="Types de stages" className="mt-6 flex flex-wrap gap-3">
-        <a
-          href="#initiation-fitness"
-          aria-current="true"
-          className="rounded-full bg-brand-turquoise px-5 py-2 text-sm font-semibold text-white"
-        >
-          Initiation fitness canin
-        </a>
-        {otherStages.map((stage) => (
-          <Link
-            key={stage.href}
-            href={stage.href}
-            className="rounded-full bg-brand-cream-dark px-5 py-2 text-sm font-semibold text-brand-brown transition-colors hover:bg-brand-turquoise-light hover:text-brand-turquoise-dark"
-          >
-            {stage.label}
-          </Link>
-        ))}
-      </nav>
+      <section className="mt-10 border-t-4 border-brand-brown pt-8">
+        <SectionTitle>Conditions :</SectionTitle>
+        <ul className="mt-4 space-y-2 text-brand-brown/80">
+          {conditions.map((item) => (
+            <Bullet key={item}>{item}</Bullet>
+          ))}
+          <Bullet>
+            Pour un stage de 2 jours,{" "}
+            <strong className="text-red-600">
+              les participants avec chiens s&apos;engagent à faire les 2 jours
+            </strong>{" "}
+            (la 2<sup>e</sup> journée étant la continuité de la 1<sup>re</sup>).
+          </Bullet>
+          <Bullet>Auditeurs libres acceptés sur une journée ou sur les 2.</Bullet>
+        </ul>
+      </section>
 
-      <section id="initiation-fitness" className="mt-12 scroll-mt-24">
-        <h2 className="text-2xl font-extrabold text-brand-brown sm:text-3xl">
-          Stage initiation fitness canin
-        </h2>
-        <p className="mt-4 max-w-2xl text-brand-brown/70">
-          Un stage en groupe pour découvrir le fitness canin : comprendre et
-          construire les fondamentaux le premier jour, puis enrichir sa pratique
-          et découvrir de nouveaux outils le second.
+      <section className={section}>
+        <SectionTitle>Infrastructures</SectionTitle>
+        <p className="mt-4 text-brand-brown/80">
+          L&apos;organisateur mettra à disposition :
         </p>
+        <p className="mt-3 text-brand-brown/80">
+          Un espace abrité (barnum, salle, auvent, etc.), d&apos;une superficie
+          idéale d&apos;environ 8 m × 5 m. Je reste toutefois adaptable sur ce
+          point. N&apos;hésitez pas à me faire part des infrastructures dont
+          vous disposez afin que nous trouvions ensemble la solution la plus
+          adaptée.
+        </p>
+        <p className="mt-3 text-brand-brown/80">
+          J&apos;apporte l&apos;ensemble du matériel spécifique nécessaire au
+          déroulement du stage.
+        </p>
+      </section>
 
-        <h3 className="mt-10 text-lg font-bold text-brand-brown">Programme</h3>
+      <section className={section}>
+        <SectionTitle>Informations importantes pour les participants</SectionTitle>
+        <p className="mt-4 text-brand-brown/80">
+          Chaque participant devra prévoir :
+        </p>
+        <ul className="mt-2 space-y-2 text-brand-brown/80">
+          {aPrevoir.map((item) => (
+            <Bullet key={item}>{item}</Bullet>
+          ))}
+        </ul>
+        <p className="mt-4 text-brand-brown/80">
+          Les chiens doivent être capables d&apos;attendre sereinement leur tour
+          en voiture. Il est donc important de prévoir tout le nécessaire pour
+          assurer leur confort et leur sécurité en fonction des conditions
+          météorologiques (protection contre la chaleur, couverture, caisse de
+          transport, etc.).
+        </p>
+      </section>
+
+      <section className={section}>
+        <SectionTitle>Horaires :</SectionTitle>
+        <div className="mt-4 grid gap-4 sm:grid-cols-2">
+          {horaires.map((jour) => (
+            <div key={jour.title} className="rounded-2xl bg-brand-cream-dark p-5">
+              <h3 className="font-bold text-brand-brown">{jour.title}</h3>
+              <ul className="mt-2 space-y-1.5 text-sm text-brand-brown/80">
+                {jour.lines.map((line) => (
+                  <Bullet key={line}>{line}</Bullet>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className={section}>
+        <SectionTitle>Programme :</SectionTitle>
         <div className="mt-4 grid gap-6 sm:grid-cols-2">
           {jours.map((jour) => (
             <div
               key={jour.title}
               className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-brand-brown/5"
             >
-              <h4 className="text-base font-bold text-brand-brown">{jour.title}</h4>
+              <h3 className="text-base font-bold text-brand-brown">{jour.title}</h3>
               <p className="mt-1 text-sm font-semibold text-brand-turquoise-dark">
                 {jour.subtitle}
               </p>
@@ -173,144 +213,69 @@ export default function StagesPage() {
             </div>
           ))}
         </div>
-        <p className="mt-4 max-w-2xl text-sm italic text-brand-brown/60">
-          Je m&apos;adapte en fonction du groupe : le programme peut différer
-          légèrement selon les demandes et l&apos;avancée sur les exercices.
+        <p className="mt-4 text-sm italic text-brand-brown/70">
+          NB : Je m&apos;adapte en fonction du groupe, il est possible que le
+          programme diffère légèrement en fonction des demandes et de
+          l&apos;avancée sur les exercices.
         </p>
+      </section>
 
-        <div className="mt-10 grid gap-6 sm:grid-cols-2">
-          <div className="rounded-2xl bg-brand-cream-dark p-6">
-            <h3 className="font-bold text-brand-brown">Conditions</h3>
-            <ul className="mt-3 space-y-2 text-sm text-brand-brown/70">
-              {conditions.map((item) => (
-                <Bullet key={item}>{item}</Bullet>
-              ))}
-              <Bullet>
-                <strong className="text-brand-orange">
-                  Pour un stage de 2 jours, les participants avec chiens
-                  s&apos;engagent à faire les 2 jours
-                </strong>{" "}
-                (la 2<sup>e</sup> journée étant la continuité de la 1
-                <sup>re</sup>)
-              </Bullet>
-            </ul>
-          </div>
-          <div className="rounded-2xl bg-brand-cream-dark p-6">
-            <h3 className="font-bold text-brand-brown">Infrastructures</h3>
-            <p className="mt-3 text-sm text-brand-brown/70">
-              L&apos;organisateur met à disposition :
-            </p>
-            <ul className="mt-2 space-y-2 text-sm text-brand-brown/70">
-              <Bullet>
-                Un espace abrité (barnum, salle, auvent&hellip;), d&apos;une
-                superficie idéale d&apos;environ 8 m × 5 m. Je reste adaptable
-                sur ce point : n&apos;hésitez pas à me faire part des
-                infrastructures dont vous disposez, afin que nous trouvions
-                ensemble la solution la plus adaptée.
-              </Bullet>
-            </ul>
-            <p className="mt-3 text-sm text-brand-brown/70">
-              J&apos;apporte l&apos;ensemble du matériel spécifique nécessaire
-              au déroulement du stage.
-            </p>
-          </div>
-        </div>
-
-        <h3 className="mt-14 text-lg font-bold text-brand-brown">Horaires</h3>
-        <div className="mt-4 grid max-w-3xl gap-4 sm:grid-cols-2">
-          {horaires.map((jour) => (
-            <div key={jour.title} className="rounded-2xl bg-brand-cream-dark p-5">
-              <h4 className="font-bold text-brand-brown">{jour.title}</h4>
-              <ul className="mt-2 space-y-1.5 text-sm text-brand-brown/70">
-                {jour.lines.map((line) => (
-                  <Bullet key={line}>{line}</Bullet>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-
-        <h3 className="mt-12 text-lg font-bold text-brand-brown">
-          Informations importantes pour les participants
-        </h3>
-        <p className="mt-4 text-sm font-semibold text-brand-brown">
-          Chaque participant devra prévoir :
+      <section className={section}>
+        <SectionTitle>Tarifs :</SectionTitle>
+        <p className="mt-4 text-brand-brown/80">
+          Les tarifs sont établis sur devis sachant que ma journée de prestation
+          est de{" "}
+          <span className="whitespace-nowrap font-bold text-brand-turquoise-dark">
+            400 €
+          </span>
+          . Merci de{" "}
+          <Link
+            href="/contact"
+            className="font-semibold text-brand-orange hover:underline"
+          >
+            m&apos;indiquer le lieu du stage
+          </Link>{" "}
+          afin que je puisse établir un devis adapté.
         </p>
-        <ul className="mt-2 max-w-2xl space-y-2 text-sm text-brand-brown/70">
-          {aPrevoir.map((item) => (
-            <Bullet key={item}>{item}</Bullet>
-          ))}
-        </ul>
-        <p className="mt-4 max-w-2xl text-sm text-brand-brown/70">
-          Les chiens doivent être capables d&apos;attendre sereinement leur tour
-          en voiture. Il est donc important de prévoir tout le nécessaire pour
-          assurer leur confort et leur sécurité en fonction des conditions
-          météorologiques (protection contre la chaleur, couverture, caisse de
-          transport&hellip;).
-        </p>
-
-        <h3 className="mt-12 text-lg font-bold text-brand-brown">Tarifs</h3>
-        <p className="mt-4 max-w-2xl text-sm text-brand-brown/70">
-          Les tarifs sont établis sur devis. Merci de m&apos;indiquer le lieu du
-          stage afin que je puisse établir un devis adapté.
-        </p>
-        <div className="mt-4 max-w-md">
-          <div className="flex items-center justify-between gap-4 rounded-xl bg-brand-cream-dark px-4 py-3">
-            <span className="text-sm text-brand-brown">Journée de prestation</span>
-            <span className="shrink-0 whitespace-nowrap font-bold text-brand-turquoise-dark">
-              400 €
-            </span>
-          </div>
-        </div>
-
-        <p className="mt-6 max-w-2xl text-sm text-brand-brown/70">
-          Je ne me déplace pas pour une seule journée de stage au-delà d&apos;un
+        <p className="mt-4 text-brand-brown/80">
+          Je ne me déplace pas pour 1 seule journée de stage au-delà d&apos;un
           rayon de 170 km autour de mon domicile (Notre-Dame-de-Courson). Il est
           alors possible de faire :
         </p>
-        <ul className="mt-2 max-w-2xl space-y-2 text-sm text-brand-brown/70">
+        <ul className="mt-2 space-y-2 text-brand-brown/80">
           <Bullet>2 jours de « Bases » (donc 16 binômes à trouver), ou</Bullet>
-          <Bullet>1 jour « Bases » + 1 jour « Compléments » (donc 8 binômes)</Bullet>
+          <Bullet>1 jour « Bases » + 1 jour « Compléments » (donc 8 binômes).</Bullet>
         </ul>
-
-        <p className="mt-6 text-sm font-semibold text-brand-brown">
-          Le devis comprend :
+        <p className="mt-4 italic text-brand-brown/70">
+          À noter aussi que je propose un{" "}
+          <Link
+            href="/stages/saut"
+            className="font-semibold not-italic text-brand-orange hover:underline"
+          >
+            stage technique de saut
+          </Link>
+          , qu&apos;il est possible de combiner avec un jour fitness.
         </p>
-        <ul className="mt-2 max-w-2xl space-y-2 text-sm text-brand-brown/70">
+
+        <p className="mt-6 text-brand-brown/80">Le devis comprend :</p>
+        <ul className="mt-2 space-y-2 text-brand-brown/80">
           {devisComprend.map((item) => (
             <Bullet key={item}>{item}</Bullet>
           ))}
         </ul>
-        <p className="mt-4 max-w-2xl text-sm text-brand-brown/70">
+        <p className="mt-4 text-brand-brown/80">
           Mon déjeuner est à prévoir par l&apos;organisateur. Je suis
           végétarienne, mais je ne suis pas difficile : une simple pasta box,
           une salade toute prête ou un sandwich me convient parfaitement.
         </p>
-        <p className="mt-4 max-w-2xl text-sm text-brand-brown/70">
+        <p className="mt-4 text-brand-brown/80">
           <strong className="text-brand-brown">À noter :</strong> l&apos;organisateur
           est libre de fixer le tarif demandé aux participants. Si vous
           souhaitez appliquer une marge sur le prix de la prestation, merci
           d&apos;en échanger avec moi au préalable afin que nous restions
           cohérents dans la communication du stage.
         </p>
-
-        <div className="mt-8">
-          <LinkButton href="/contact" variant="accent">
-            Organiser un stage
-          </LinkButton>
-        </div>
       </section>
-
-      <p className="mt-10 max-w-2xl text-sm text-brand-brown/70">
-        Je propose aussi un{" "}
-        <Link
-          href="/stages/saut"
-          className="font-semibold text-brand-orange hover:underline"
-        >
-          stage technique de saut
-        </Link>
-        , qu&apos;il est possible de combiner avec un jour de fitness.
-      </p>
     </Container>
   );
 }
