@@ -3,6 +3,7 @@
 import { redirect } from "next/navigation";
 import { Resend } from "resend";
 import { createClient } from "@/lib/supabase/server";
+import { createAdminClient } from "@/lib/supabase/admin";
 import { isSupabaseConfigured } from "@/lib/supabase/is-configured";
 import { dogfitContact } from "@/lib/placeholder-data";
 
@@ -15,8 +16,34 @@ export async function submitContactMessage(formData: FormData) {
     redirect("/contact?status=error");
   }
 
+  // Piège à robots : champ invisible rempli => on simule un succès sans rien enregistrer.
+  if (String(formData.get("website") ?? "").trim() !== "") {
+    redirect("/contact?status=success");
+  }
+
   if (!isSupabaseConfigured) {
     redirect("/contact?status=unavailable");
+  }
+
+  // Anti-doublon : même e-mail + même message dans les 2 dernières minutes
+  // (double clic, rechargement). La lecture exige la clé service_role car
+  // les visiteurs n'ont pas le droit de lire la table.
+  let isDuplicate = false;
+  try {
+    const since = new Date(Date.now() - 2 * 60 * 1000).toISOString();
+    const { data: recent } = await createAdminClient()
+      .from("contact_messages")
+      .select("id")
+      .eq("email", email)
+      .eq("message", message)
+      .gte("created_at", since)
+      .limit(1);
+    isDuplicate = Boolean(recent && recent.length > 0);
+  } catch (e) {
+    console.warn("Vérification anti-doublon impossible :", e);
+  }
+  if (isDuplicate) {
+    redirect("/contact?status=success");
   }
 
   const supabase = await createClient();

@@ -1,5 +1,5 @@
 import { Container } from "@/components/container";
-import { Button } from "@/components/button";
+import { SubmitButton } from "@/components/submit-button";
 import { dogfitContact } from "@/lib/placeholder-data";
 import { submitContactMessage } from "./actions";
 
@@ -137,7 +137,12 @@ export default async function ContactPage({
             className="mt-1 w-full rounded-lg border border-brand-brown/20 px-4 py-2.5 focus:border-brand-turquoise focus:outline-none"
           />
         </div>
-        <Button type="submit">Envoyer</Button>
+        {/* Piège à robots : champ invisible, jamais rempli par un humain. */}
+        <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+          <label htmlFor="website">Ne pas remplir</label>
+          <input id="website" name="website" tabIndex={-1} autoComplete="off" />
+        </div>
+        <SubmitButton>Envoyer</SubmitButton>
       </form>
     </Container>
   );

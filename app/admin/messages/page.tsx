@@ -1,6 +1,7 @@
 import { getContactMessages } from "@/lib/data/admin";
 import { dogfitContact } from "@/lib/placeholder-data";
-import { setMessageStatus } from "./actions";
+import { DeleteMessageButton } from "@/components/delete-message-button";
+import { deleteMessage, setMessageStatus } from "./actions";
 
 export const metadata = { title: "Admin — Messages" };
 
@@ -32,7 +33,12 @@ const STATUS_LABELS = {
   replied: "Répondu",
 } as const;
 
-export default async function AdminMessagesPage() {
+export default async function AdminMessagesPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ error?: string }>;
+}) {
+  const { error } = await searchParams;
   const messages = await getContactMessages();
   const sorted = [...messages].sort((a, b) => {
     const statusDiff = STATUS_ORDER[a.status as keyof typeof STATUS_ORDER] -
@@ -46,6 +52,14 @@ export default async function AdminMessagesPage() {
       <h1 className="text-2xl font-extrabold text-brand-brown">
         Messages de contact
       </h1>
+
+      {error === "delete" && (
+        <p className="mt-4 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">
+          La suppression n&apos;a pas pu être effectuée. Si cela se reproduit,
+          la migration <code>0011_contact_message_delete.sql</code> n&apos;a
+          probablement pas encore été exécutée dans Supabase.
+        </p>
+      )}
 
       <div className="mt-8 space-y-4">
         {sorted.length === 0 && (
@@ -103,6 +117,9 @@ export default async function AdminMessagesPage() {
                       </form>
                     );
                   })}
+                <form action={deleteMessage.bind(null, message.id)} className="ml-auto">
+                  <DeleteMessageButton />
+                </form>
               </div>
             </div>
           );
