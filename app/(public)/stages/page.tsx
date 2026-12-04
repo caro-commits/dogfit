@@ -6,16 +6,16 @@ import { ArrowIcon } from "@/components/icons";
 export const metadata = {
   title: "Stages",
   description:
-    "Stages de fitness canin et de technique de saut encadrés par Marie Démaris, chez les clubs et organisateurs, sur une journée ou une demi-journée. Prochains événements.",
+    "Stages de fitness canin et de technique de saut encadrés par Marie Démaris, chez les clubs et organisateurs, d'une demi-journée à deux jours. Prochains événements.",
   alternates: { canonical: "/stages" },
 };
 
 const stages = [
   {
     href: "/stages/fitness",
-    title: "Stage fitness",
+    title: "Stage initiation fitness canin",
     description:
-      "Renforcement musculaire, mobilité, proprioception, échauffement et récupération — en groupe, chaque chien à son niveau.",
+      "Comprendre et construire les fondamentaux du fitness canin, puis enrichir sa pratique : un stage en groupe sur 1 ou 2 jours.",
   },
   {
     href: "/stages/saut",
@@ -42,7 +42,7 @@ export default function StagesPage() {
       </h1>
       <p className="mt-4 max-w-2xl text-brand-brown/70">
         J&apos;interviens chez les clubs et organisateurs pour des stages en
-        groupe, sur une journée ou une demi-journée, du chiot au chien
+        groupe, d&apos;une demi-journée à deux jours, du chiot au chien
         confirmé.
       </p>
 
