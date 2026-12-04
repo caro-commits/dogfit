@@ -9,6 +9,11 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: "/stages/evenements",
+        destination: "/evenements",
+        permanent: true,
+      },
+      {
         source: "/stages/fitness",
         destination: "/stages",
         permanent: true,

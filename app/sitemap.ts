@@ -26,7 +26,7 @@ const staticRoutes = [
   "/cours/coaching-en-ligne",
   "/stages",
   "/stages/saut",
-  "/stages/evenements",
+  "/evenements",
   "/blog",
   "/temoignages",
   "/faq",

@@ -82,7 +82,6 @@ const devisComprend = [
 
 const otherStages = [
   { href: "/stages/saut", label: "Stage technique de saut" },
-  { href: "/stages/evenements", label: "Événements" },
 ];
 
 function Bullet({ children }: { children: React.ReactNode }) {
@@ -310,15 +309,7 @@ export default function StagesPage() {
         >
           stage technique de saut
         </Link>
-        , qu&apos;il est possible de combiner avec un jour de fitness. Découvrez
-        aussi les{" "}
-        <Link
-          href="/stages/evenements"
-          className="font-semibold text-brand-orange hover:underline"
-        >
-          prochains événements
-        </Link>
-        .
+        , qu&apos;il est possible de combiner avec un jour de fitness.
       </p>
     </Container>
   );

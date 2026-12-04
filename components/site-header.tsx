@@ -16,6 +16,7 @@ const leftLinksAfterPrestations = [
 ];
 
 const rightLinks = [
+  { href: "/evenements", label: "Événements" },
   { href: "/temoignages", label: "Témoignages" },
   { href: "/faq", label: "FAQ" },
   { href: "/contact", label: "Contact" },

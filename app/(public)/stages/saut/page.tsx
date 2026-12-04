@@ -144,7 +144,7 @@ export default async function StageSautPage() {
         </Link>{" "}
         et les{" "}
         <Link
-          href="/stages/evenements"
+          href="/evenements"
           className="font-semibold text-brand-orange hover:underline"
         >
           prochains événements
