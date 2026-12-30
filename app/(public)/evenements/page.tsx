@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LinkButton } from "@/components/button";
 import { Container } from "@/components/container";
 import { getEvents } from "@/lib/data/public-content";
 
@@ -8,6 +9,8 @@ export const metadata = {
     "Les prochains stages, ateliers et événements de fitness canin et de technique de saut animés par Marie Démaris (DOGFIT).",
   alternates: { canonical: "/evenements" },
 };
+
+const bookingUrl = "https://cal.com/marie-demaris-dogfit/events";
 
 function formatDate(date: string) {
   return new Date(date).toLocaleDateString("fr-FR", {
@@ -39,7 +42,7 @@ export default async function EvenementsPage() {
         <h2 className="text-lg font-bold text-brand-brown">À venir</h2>
         {upcoming.length === 0 ? (
           <p className="mt-4 text-sm text-brand-brown/60">
-            Aucun événement prévu pour le moment — revenez bientôt !
+            Retrouvez les prochaines dates et inscrivez-vous en ligne.
           </p>
         ) : (
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
@@ -61,6 +64,11 @@ export default async function EvenementsPage() {
             ))}
           </div>
         )}
+        <div className="mt-6">
+          <LinkButton href={bookingUrl} variant="accent" target="_blank">
+            Voir les dates et réserver
+          </LinkButton>
+        </div>
       </section>
 
       {past.length > 0 && (
