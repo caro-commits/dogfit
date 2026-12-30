@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Container } from "@/components/container";
 import { LinkButton } from "@/components/button";
 import { PawPrint } from "@/components/icons";
-import { dogfitJumpStage } from "@/lib/placeholder-data";
+import { dogfitJumpCoaching, dogfitJumpStage } from "@/lib/placeholder-data";
 
 export const metadata = {
   title: "Technique de saut en présentiel",
@@ -45,7 +45,7 @@ export default function TechniqueDeSautPresentielPage() {
 
       <h2 className="mt-10 font-bold text-brand-brown">Au programme</h2>
       <div className="mt-4 grid max-w-3xl gap-4 sm:grid-cols-2">
-        {dogfitJumpStage.programme.map((item) => (
+        {dogfitJumpCoaching.programme.map((item) => (
           <div
             key={item}
             className="flex items-start gap-3 rounded-2xl bg-brand-cream-dark p-5"

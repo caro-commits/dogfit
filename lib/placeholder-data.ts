@@ -198,6 +198,14 @@ const dogfitJumpDogConditions = [
   "Les chiots sont acceptés à partir de 8 mois (doit savoir aller chercher un jouet ou de la nourriture)",
 ] as const;
 
+// Suite du programme de saut, commune au stage (en groupe) et aux séances
+// individuelles (présentiel et en ligne).
+const dogfitJumpExercises = [
+  "Exercices progressifs pour améliorer la qualité du geste",
+  "Travail de la coordination, de la gestion des foulées et du contrôle du corps",
+  "Exercices de fitness spécifiquement adaptés aux exigences du saut",
+] as const;
+
 // Contenu du stage "Technique de saut et fitness adapté aux sauts",
 // destiné aux clubs/organisateurs qui accueillent Marie pour une journée
 // ou demi-journée de stage.
@@ -212,9 +220,7 @@ export const dogfitJumpStage = {
   ],
   programme: [
     "Analyse de la technique de saut de chaque chien",
-    "Exercices progressifs pour améliorer la qualité du geste",
-    "Travail de la coordination, de la gestion des foulées et du contrôle du corps",
-    "Exercices de fitness spécifiquement adaptés aux exigences du saut",
+    ...dogfitJumpExercises,
   ],
   formules: [
     "Journée complète Fitness adapté au saut",
@@ -309,7 +315,11 @@ export const dogfitJumpCoaching = {
   ],
   youngDog:
     "Ou peut-être avez-vous un jeune chien et souhaitez-vous lui apprendre à sauter sur de bonnes bases, dans le respect de son développement ?",
-  programme: dogfitJumpStage.programme,
+  // Suivi individuel : "du chien", et non "de chaque chien" comme en stage.
+  programme: [
+    "Analyse de la technique de saut du chien",
+    ...dogfitJumpExercises,
+  ],
   conditions: dogfitJumpDogConditions,
 } as const;
 
@@ -365,11 +375,11 @@ export const dogfitFollowUpLevels = [
 // Prix en euros, TTC, pour un forfait d'un mois. "Renouvellement" ne
 // s'applique que si le suivi précédent s'est terminé il y a moins d'un mois.
 export const dogfitPricing = [
-  { level: "Light — 1er mois", fondations: 75, fitness: 110 },
-  { level: "Light — Renouvellement", fondations: 60, fitness: 85 },
-  { level: "Intensif — 1er mois", fondations: 100, fitness: 145 },
-  { level: "Intensif — Renouvellement", fondations: 85, fitness: 120 },
-  { level: "Solo", fondations: null, fitness: 65 },
+  { level: "Light — 1er mois", fondations: 75, fitness: 110, saut: 75 },
+  { level: "Light — Renouvellement", fondations: 60, fitness: 85, saut: 60 },
+  { level: "Intensif — 1er mois", fondations: 100, fitness: 145, saut: 100 },
+  { level: "Intensif — Renouvellement", fondations: 85, fitness: 120, saut: 85 },
+  { level: "Solo", fondations: null, fitness: 65, saut: null },
 ] as const;
 
 export const dogfitFollowUpDetails = [
