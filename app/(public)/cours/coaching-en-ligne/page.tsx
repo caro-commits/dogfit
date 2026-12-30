@@ -2,8 +2,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { Container } from "@/components/container";
 import { LinkButton } from "@/components/button";
+import { FormulaCards, type FormulaCard } from "@/components/formula-cards";
+import { JumpSteps } from "@/components/jump-steps";
 import {
   dogfitFormulas,
+  dogfitJumpCoaching,
   dogfitFollowUpLevels,
   dogfitPricing,
   dogfitFollowUpDetails,
@@ -16,9 +19,83 @@ import {
 export const metadata = {
   title: "Coaching en ligne",
   description:
-    "Le coaching fitness canin en ligne DOGFIT : formules Fondations et Fitness, niveaux de suivi, tarifs, corrections vidéo et matériel nécessaire.",
+    "Le coaching fitness canin en ligne DOGFIT : formules Fondations, Fitness et Technique de saut, niveaux de suivi, tarifs, corrections vidéo et matériel nécessaire.",
   alternates: { canonical: "/cours/coaching-en-ligne" },
 };
+
+const formulaImages = {
+  fondations: {
+    src: "/fitness-canin/exercice-plateforme-verte.jpg",
+    alt: "Chien travaillant l'équilibre sur une plateforme de proprioception",
+    className: "object-[50%_35%]",
+  },
+  fitness: {
+    src: "/fitness-canin/exercice-equilibre-plateformes.jpg",
+    alt: "Chien en extension entre deux plateformes d'équilibre en extérieur",
+  },
+};
+
+function BulletList({ items }: { items: readonly string[] }) {
+  return (
+    <ul className="mt-3 space-y-2 text-sm text-brand-brown/80">
+      {items.map((item) => (
+        <li key={item} className="flex gap-2">
+          <span className="text-brand-turquoise-dark">•</span>
+          {item}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+const formulaCards: FormulaCard[] = [
+  ...dogfitFormulas.map((formula) => ({
+    id: formula.id,
+    name: formula.name,
+    tagline: formula.tagline,
+    image: formulaImages[formula.id],
+    detail: (
+      <div className="mt-3 grid gap-8 md:grid-cols-[2fr_3fr]">
+        <div>
+          <p className="text-sm text-brand-brown/70">{formula.description}</p>
+          <BulletList items={formula.features} />
+        </div>
+        <div className="space-y-3 text-sm text-brand-brown/70">
+          {formula.details.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+        </div>
+      </div>
+    ),
+  })),
+  {
+    id: dogfitJumpCoaching.id,
+    name: dogfitJumpCoaching.name,
+    tagline: dogfitJumpCoaching.tagline,
+    image: {
+      src: "/home/agility-jump.png",
+      alt: "Chien trottant au-dessus de barres posées au sol",
+    },
+    detail: (
+      <>
+        <JumpSteps />
+        <p className="mt-6 text-brand-brown/80">
+          {dogfitJumpCoaching.youngDog}
+        </p>
+        <div className="mt-6 grid gap-8 md:grid-cols-2">
+          <div>
+            <h3 className="font-bold text-brand-brown">Au programme</h3>
+            <BulletList items={dogfitJumpCoaching.programme} />
+          </div>
+          <div>
+            <h3 className="font-bold text-brand-brown">Conditions</h3>
+            <BulletList items={dogfitJumpCoaching.conditions} />
+          </div>
+        </div>
+      </>
+    ),
+  },
+];
 
 export default function CoachingEnLignePage() {
   return (
@@ -35,37 +112,7 @@ export default function CoachingEnLignePage() {
         élève et un groupe de suivi privé.
       </p>
 
-      <div className="mt-10 grid gap-6 sm:grid-cols-2">
-        {dogfitFormulas.map((formula) => (
-          <div
-            key={formula.id}
-            className="flex flex-col rounded-2xl bg-white p-8 shadow-sm ring-1 ring-brand-brown/5"
-          >
-            <h2 className="text-lg font-bold text-brand-brown">
-              {formula.name}
-            </h2>
-            <p className="mt-1 text-sm font-semibold text-brand-turquoise-dark">
-              {formula.tagline}
-            </p>
-            <p className="mt-4 flex-1 text-sm text-brand-brown/70">
-              {formula.description}
-            </p>
-            <ul className="mt-6 space-y-2 text-sm text-brand-brown/80">
-              {formula.features.map((feature) => (
-                <li key={feature} className="flex gap-2">
-                  <span className="text-brand-turquoise-dark">•</span>
-                  {feature}
-                </li>
-              ))}
-            </ul>
-            <div className="mt-6 space-y-3 border-t border-brand-brown/10 pt-6 text-sm text-brand-brown/70">
-              {formula.details.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
-            </div>
-          </div>
-        ))}
-      </div>
+      <FormulaCards cards={formulaCards} />
 
       <h2 className="mt-14 text-lg font-bold text-brand-brown">
         Les niveaux de suivi

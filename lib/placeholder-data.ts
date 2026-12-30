@@ -191,6 +191,13 @@ export const dogfitPrestations = [
 // Plateforme externe hébergeant les formations pré-enregistrées de Marie.
 export const canissimoUrl = "https://www.canissimoenligne.fr/nos-formations/";
 
+// Conditions d'accès du chien, communes au stage de saut et au coaching en
+// ligne "Technique de saut".
+const dogfitJumpDogConditions = [
+  "Seuls les chiens en bonne santé et aptes à la pratique d'une activité physique sont acceptés, quel que soit leur niveau",
+  "Les chiots sont acceptés à partir de 8 mois (doit savoir aller chercher un jouet ou de la nourriture)",
+] as const;
+
 // Contenu du stage "Technique de saut et fitness adapté aux sauts",
 // destiné aux clubs/organisateurs qui accueillent Marie pour une journée
 // ou demi-journée de stage.
@@ -215,8 +222,7 @@ export const dogfitJumpStage = {
     "Formule mixte : ½ journée Fitness adapté au saut, ½ journée Technique de saut",
   ],
   conditions: [
-    "Seuls les chiens en bonne santé et aptes à la pratique d'une activité physique sont acceptés, quel que soit leur niveau",
-    "Les chiots sont acceptés à partir de 8 mois (doit savoir aller chercher un jouet ou de la nourriture)",
+    ...dogfitJumpDogConditions,
     "Maximum 8 binômes par journée, ou 4 par demi-journée",
     "Auditeurs libres acceptés",
   ],
@@ -280,6 +286,32 @@ export const dogfitFormulas = [
     ],
   },
 ] as const;
+
+// Troisième formule de coaching en ligne : même descriptif que le stage de
+// saut, sans les conditions propres au présentiel (nombre de binômes, etc.).
+export const dogfitJumpCoaching = {
+  id: "technique-de-saut",
+  name: "Technique de saut",
+  tagline:
+    "Améliorer la qualité du geste, la gestion des foulées et le contrôle du corps",
+  // Les difficultés du stage, rangées selon le moment du saut (voir JumpSteps).
+  steps: [
+    {
+      name: "L'approche",
+      hooks: [dogfitJumpStage.hooks[1], dogfitJumpStage.hooks[3]],
+    },
+    { name: "L'appel", hooks: [dogfitJumpStage.hooks[2]] },
+    {
+      name: "Le saut",
+      hooks: [dogfitJumpStage.hooks[0], dogfitJumpStage.hooks[4]],
+    },
+    { name: "La suite", hooks: [dogfitJumpStage.hooks[5]] },
+  ],
+  youngDog:
+    "Ou peut-être avez-vous un jeune chien et souhaitez-vous lui apprendre à sauter sur de bonnes bases, dans le respect de son développement ?",
+  programme: dogfitJumpStage.programme,
+  conditions: dogfitJumpDogConditions,
+} as const;
 
 export const dogfitVideoAnalysis = [
   "Pour les deux niveaux, vous pouvez condenser la durée totale autorisée par semaine en une seule vidéo, ou la répartir sur plusieurs vidéos.",
