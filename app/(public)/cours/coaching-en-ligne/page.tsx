@@ -26,9 +26,10 @@ export const metadata = {
 
 const formulaImages = {
   fondations: {
-    src: "/fitness-canin/exercice-plateforme-verte.jpg",
-    alt: "Chien travaillant l'équilibre sur une plateforme de proprioception",
-    className: "object-[50%_35%]",
+    src: "/coaching/fondations.webp",
+    alt: "Chien debout de profil, pattes avant et arrière posées sur des repères",
+    // Cadrage calé pour garder les oreilles et les pattes visibles.
+    className: "object-[50%_25%]",
   },
   fitness: {
     src: "/fitness-canin/exercice-equilibre-plateformes.jpg",
@@ -116,8 +117,10 @@ const jumpCard: FormulaCard = {
   name: dogfitJumpCoaching.name,
   tagline: dogfitJumpCoaching.tagline,
   image: {
-    src: "/home/agility-jump.png",
-    alt: "Chien trottant au-dessus de barres posées au sol",
+    src: "/coaching/technique-de-saut.jpg",
+    alt: "Chien marron franchissant une haie d'agility",
+    // Cadrage à gauche : garde la barre et le montant de la haie visibles.
+    className: "object-left",
   },
   detail: (
     <>

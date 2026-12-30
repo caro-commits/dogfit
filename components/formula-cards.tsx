@@ -48,7 +48,7 @@ export function FormulaCards({ cards }: { cards: FormulaCard[] }) {
                   : "ring-1 ring-brand-brown/5"
               }`}
             >
-              <div className="relative h-44 overflow-hidden">
+              <div className="relative aspect-3/2 overflow-hidden">
                 <Image
                   src={card.image.src}
                   alt={card.image.alt}
