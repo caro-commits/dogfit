@@ -130,18 +130,18 @@ export default function CoachingEnLignePage() {
 
       <h2 className="mt-14 text-lg font-bold text-brand-brown">Tarifs</h2>
       <div className="mt-6 overflow-x-auto rounded-2xl border border-brand-brown/10">
-        <table className="w-full min-w-[560px] border-collapse text-center">
+        <table className="w-full min-w-[480px] table-fixed border-collapse text-center">
           <thead>
             <tr>
               <th className="bg-white p-4 text-left text-sm text-brand-brown/60" />
-              <th className="bg-brand-turquoise p-4 text-sm font-bold uppercase tracking-wide text-white">
+              <th className="w-[23%] bg-brand-turquoise px-2 py-4 text-sm font-bold uppercase tracking-wide text-white">
                 Fondations
               </th>
-              <th className="bg-brand-brown-light p-4 text-sm font-bold uppercase tracking-wide text-white">
-                Fitness
-              </th>
-              <th className="bg-brand-orange p-4 text-sm font-bold uppercase tracking-wide text-white">
+              <th className="w-[23%] bg-brand-orange px-2 py-4 text-sm font-bold uppercase tracking-wide text-white">
                 Technique de saut
+              </th>
+              <th className="w-[23%] bg-brand-brown-light px-2 py-4 text-sm font-bold uppercase tracking-wide text-white">
+                Fitness
               </th>
             </tr>
           </thead>
@@ -158,10 +158,10 @@ export default function CoachingEnLignePage() {
                   {row.fondations !== null ? `${row.fondations} €` : "—"}
                 </td>
                 <td className="p-4 font-bold text-brand-brown">
-                  {row.fitness} €
+                  {row.saut !== null ? `${row.saut} €` : "—"}
                 </td>
                 <td className="p-4 font-bold text-brand-brown">
-                  {row.saut !== null ? `${row.saut} €` : "—"}
+                  {row.fitness} €
                 </td>
               </tr>
             ))}
