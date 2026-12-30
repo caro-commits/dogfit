@@ -58,7 +58,7 @@ export const placeholderFaqs = [
   {
     question: "Faut-il du matériel spécifique pour suivre les cours ?",
     answer:
-      "La plupart des exercices se pratiquent avec un tapis d'équilibre ou des objets du quotidien. Le matériel recommandé est indiqué au début de chaque cours.\n\nMatériel nécessaire minimum :\n– Une plateforme adaptée à la taille de votre chien (facile à fabriquer soi-même, ou sur mesure via « Le Vince du Bois » sur Facebook)\n– Cavaletti : cônes à trous + barres (optionnel mais fortement recommandé)\n– Sol antidérapant : tapis de yoga, moquette, dalles en caoutchouc, etc.\n– Un appareil pour filmer + une application de montage (pour couper les temps morts)\n\nPour fabriquer votre plateforme :\n– Longueur : petit chien (ex. shetland) → longueur du chien + 20 cm ; moyen chien (ex. border, kelpie) → + 35 cm ; grand chien (ex. malinois, berger australien) → + 50 cm\n– Hauteur : entre 3 cm (petits chiens) et 8 cm (grands chiens)\n– Largeur : distance entre l'extérieur des pattes avant\n\nPossibilités simples : une planche surélevée de tasseaux ou des plaques isolantes, recouverte impérativement d'un revêtement antidérapant — idéalement en 2 parties pour plus de polyvalence.",
+      "La plupart des exercices se pratiquent avec un tapis d'équilibre ou des objets du quotidien. Le matériel recommandé est indiqué au début de chaque cours.\n\nMatériel nécessaire fitness / fondations :\n– Une plateforme adaptée à la taille de votre chien (facile à fabriquer soi-même, ou sur mesure via « Le Vince du Bois » sur Facebook)\n– Cavaletti : cônes à trous + barres (optionnel mais fortement recommandé)\n– Sol antidérapant : tapis de yoga, moquette, dalles en caoutchouc, etc.\n– Un appareil pour filmer + une application de montage (pour couper les temps morts)\n\nPour fabriquer votre plateforme :\n– Longueur : petit chien (ex. shetland) → longueur du chien + 20 cm ; moyen chien (ex. border, kelpie) → + 35 cm ; grand chien (ex. malinois, berger australien) → + 50 cm\n– Hauteur : entre 3 cm (petits chiens) et 8 cm (grands chiens)\n– Largeur : distance entre l'extérieur des pattes avant\n\nPossibilités simples : une planche surélevée de tasseaux ou des plaques isolantes, recouverte impérativement d'un revêtement antidérapant — idéalement en 2 parties pour plus de polyvalence.\n\nMatériel nécessaire technique de saut :\n– 2 haies\n– 3 régulateurs (peuvent être fabriqués avec des gouttières)",
     images: dogfitMaterielImages,
   },
   {
@@ -203,7 +203,6 @@ const dogfitJumpDogConditions = [
 const dogfitJumpExercises = [
   "Exercices progressifs pour améliorer la qualité du geste",
   "Travail de la coordination, de la gestion des foulées et du contrôle du corps",
-  "Exercices de fitness spécifiquement adaptés aux exigences du saut",
 ] as const;
 
 // Contenu du stage "Technique de saut et fitness adapté aux sauts",
@@ -221,6 +220,8 @@ export const dogfitJumpStage = {
   programme: [
     "Analyse de la technique de saut de chaque chien",
     ...dogfitJumpExercises,
+    // Propre au stage, qui propose aussi du fitness adapté au saut.
+    "Exercices de fitness spécifiquement adaptés aux exigences du saut",
   ],
   formules: [
     "Journée complète Fitness adapté au saut",
@@ -352,6 +353,11 @@ export const dogfitMateriel = {
   ],
   note: "Possibilités simples : une planche surélevée de tasseaux ou des plaques isolantes, recouverte impérativement d'un revêtement antidérapant — idéalement en 2 parties pour plus de polyvalence.",
 } as const;
+
+export const dogfitMaterielSaut = [
+  "2 haies",
+  "3 régulateurs (peuvent être fabriqués avec des gouttières)",
+] as const;
 
 export const dogfitFollowUpLevels = [
   {

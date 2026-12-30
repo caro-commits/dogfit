@@ -7,7 +7,7 @@ import { dogfitJumpCoaching, dogfitJumpStage } from "@/lib/placeholder-data";
 export const metadata = {
   title: "Technique de saut en présentiel",
   description:
-    "Séances individuelles en présentiel dédiées à la technique de saut du chien d'agility : analyse du geste, gestion des foulées, coordination et fitness adapté au saut.",
+    "Séances individuelles en présentiel dédiées à la technique de saut du chien d'agility : analyse du geste, gestion des foulées et coordination.",
   alternates: { canonical: "/cours/presentiel/technique-de-saut" },
 };
 

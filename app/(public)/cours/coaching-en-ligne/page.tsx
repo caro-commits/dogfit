@@ -14,6 +14,7 @@ import {
   dogfitRenewalExample,
   dogfitMateriel,
   dogfitMaterielImages,
+  dogfitMaterielSaut,
 } from "@/lib/placeholder-data";
 
 export const metadata = {
@@ -48,13 +49,52 @@ function BulletList({ items }: { items: readonly string[] }) {
   );
 }
 
-const formulaCards: FormulaCard[] = [
-  ...dogfitFormulas.map((formula) => ({
-    id: formula.id,
-    name: formula.name,
-    tagline: formula.tagline,
-    image: formulaImages[formula.id],
-    detail: (
+// Matériel commun aux formules Fondations et Fitness.
+function MaterielFitness() {
+  return (
+    <div className="mt-8 border-t border-brand-brown/10 pt-6">
+      <div className="grid gap-8 md:grid-cols-2">
+        <div>
+          <h3 className="font-bold text-brand-brown">Matériel nécessaire</h3>
+          <BulletList items={dogfitMateriel.minimum} />
+        </div>
+        <div>
+          <h3 className="font-bold text-brand-brown">
+            Pour fabriquer votre plateforme
+          </h3>
+          <BulletList items={dogfitMateriel.dimensions} />
+          <p className="mt-3 text-sm text-brand-brown/70">
+            {dogfitMateriel.note}
+          </p>
+        </div>
+      </div>
+      <div className="mt-6 grid gap-3 sm:grid-cols-2">
+        {dogfitMaterielImages.map((image) => (
+          <div
+            key={image.src}
+            className="overflow-hidden rounded-xl ring-1 ring-brand-brown/10"
+          >
+            <Image
+              src={image.src}
+              alt={image.alt}
+              width={image.width}
+              height={image.height}
+              className="h-auto w-full object-cover"
+            />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+const [fondationsCard, fitnessCard]: FormulaCard[] = dogfitFormulas.map((formula) => ({
+  id: formula.id,
+  name: formula.name,
+  tagline: formula.tagline,
+  image: formulaImages[formula.id],
+  detail: (
+    <>
       <div className="mt-3 grid gap-8 md:grid-cols-[2fr_3fr]">
         <div>
           <p className="text-sm text-brand-brown/70">{formula.description}</p>
@@ -66,36 +106,45 @@ const formulaCards: FormulaCard[] = [
           ))}
         </div>
       </div>
-    ),
-  })),
-  {
-    id: dogfitJumpCoaching.id,
-    name: dogfitJumpCoaching.name,
-    tagline: dogfitJumpCoaching.tagline,
-    image: {
-      src: "/home/agility-jump.png",
-      alt: "Chien trottant au-dessus de barres posées au sol",
-    },
-    detail: (
-      <>
-        <JumpSteps />
-        <p className="mt-6 text-brand-brown/80">
-          {dogfitJumpCoaching.youngDog}
-        </p>
-        <div className="mt-6 grid gap-8 md:grid-cols-2">
-          <div>
-            <h3 className="font-bold text-brand-brown">Au programme</h3>
-            <BulletList items={dogfitJumpCoaching.programme} />
-          </div>
-          <div>
-            <h3 className="font-bold text-brand-brown">Conditions</h3>
-            <BulletList items={dogfitJumpCoaching.conditions} />
-          </div>
-        </div>
-      </>
-    ),
+      <MaterielFitness />
+    </>
+  ),
+}));
+
+const jumpCard: FormulaCard = {
+  id: dogfitJumpCoaching.id,
+  name: dogfitJumpCoaching.name,
+  tagline: dogfitJumpCoaching.tagline,
+  image: {
+    src: "/home/agility-jump.png",
+    alt: "Chien trottant au-dessus de barres posées au sol",
   },
-];
+  detail: (
+    <>
+      <JumpSteps />
+      <p className="mt-6 text-brand-brown/80">
+        {dogfitJumpCoaching.youngDog}
+      </p>
+      <div className="mt-6 grid gap-8 md:grid-cols-2">
+        <div>
+          <h3 className="font-bold text-brand-brown">Au programme</h3>
+          <BulletList items={dogfitJumpCoaching.programme} />
+        </div>
+        <div>
+          <h3 className="font-bold text-brand-brown">Conditions</h3>
+          <BulletList items={dogfitJumpCoaching.conditions} />
+        </div>
+      </div>
+      <div className="mt-8 border-t border-brand-brown/10 pt-6">
+        <h3 className="font-bold text-brand-brown">Matériel nécessaire</h3>
+        <BulletList items={dogfitMaterielSaut} />
+      </div>
+    </>
+  ),
+};
+
+// Même ordre que les colonnes du tableau des tarifs.
+const formulaCards = [fondationsCard, jumpCard, fitnessCard];
 
 export default function CoachingEnLignePage() {
   return (
@@ -206,50 +255,6 @@ export default function CoachingEnLignePage() {
           </li>
         ))}
       </ul>
-
-      <h2 className="mt-14 text-lg font-bold text-brand-brown">
-        Matériel nécessaire minimum
-      </h2>
-      <ul className="mt-6 max-w-2xl space-y-2 text-sm text-brand-brown/70">
-        {dogfitMateriel.minimum.map((item) => (
-          <li key={item} className="flex gap-2">
-            <span className="text-brand-turquoise-dark">•</span>
-            {item}
-          </li>
-        ))}
-      </ul>
-
-      <h3 className="mt-8 font-bold text-brand-brown">
-        Pour fabriquer votre plateforme
-      </h3>
-      <ul className="mt-4 max-w-2xl space-y-2 text-sm text-brand-brown/70">
-        {dogfitMateriel.dimensions.map((item) => (
-          <li key={item} className="flex gap-2">
-            <span className="text-brand-turquoise-dark">•</span>
-            {item}
-          </li>
-        ))}
-      </ul>
-      <p className="mt-3 max-w-2xl text-sm text-brand-brown/70">
-        {dogfitMateriel.note}
-      </p>
-
-      <div className="mt-6 grid gap-3 sm:grid-cols-2">
-        {dogfitMaterielImages.map((image) => (
-          <div
-            key={image.src}
-            className="overflow-hidden rounded-xl ring-1 ring-brand-brown/10"
-          >
-            <Image
-              src={image.src}
-              alt={image.alt}
-              width={image.width}
-              height={image.height}
-              className="h-auto w-full object-cover"
-            />
-          </div>
-        ))}
-      </div>
 
       <p className="mt-10 max-w-2xl text-sm text-brand-brown/70">
         Vous préférez travailler en présentiel ? Découvrez les{" "}
